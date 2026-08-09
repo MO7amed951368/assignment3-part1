@@ -1,0 +1,41 @@
+What is the Node.js Event Loop? (0.5 Grade) 
+solution:
+The Node.js Event Loop is the mechanism that allows Node.js to handle asynchronous operations without blocking the main thread.
+Node.js uses a single-threaded model, but it can handle many operations at the same time
+ by delegating tasks such as file I/O, network requests, and timers to the operating system or background threads.
+ ------------------------------------------------------------------------------
+ 2. What is Libuv and What Role Does It Play in Node.js? (0.5 Grade) 
+solution:
+Libuv is a cross-platform C library that provides Node.js with the ability to handle asynchronous and non-blocking operations.
+---------------------------------------------------------------------------------
+3. How Does Node.js Handle Asynchronous Operations Under the Hood? (0.5 Grade)
+solution:
+Node.js handles asynchronous operations using the Event Loop, Libuv, the Operating System, and a Thread Pool.
+ This allows Node.js to perform tasks without blocking the main JavaScript thread.
+ ---------------------------------------------------------------------------------------
+ 4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js? (0.5 Grade) 
+solution:
+These three components work together to manage synchronous and asynchronous code in Node.js.
+Call Stack :Executes JavaScript functions.
+Event Queue :Stores callbacks from completed asynchronous operations waiting to be executed.
+Event Loop : Continuously checks the Call Stack and moves waiting callbacks from the queue to the stack when the stack is empty.
+------------------------------------------------------------------------------------------
+5. What is the Node.js Thread Pool and How to Set the Thread Pool Size? (0.5 Grade) 
+solution:
+The Node.js Thread Pool is a group of background threads provided by Libuv. It allows Node.js 
+to perform certain operations without blocking the main JavaScript thread.
+The default Thread Pool size is 4 threads.
+You can change the size using the UV_THREADPOOL_SIZE environment variable.
+--------------------------------------------------------------------------------------------
+
+6. How Does Node.js Handle Blocking and Non-Blocking Code Execution? (0.5 Grade) 
+solution:
+Node.js is designed to use non-blocking, asynchronous execution
+ so that one slow operation does not stop the entire application
+
+ | Blocking                      | Non-Blocking                                 |
+| ----------------------------- | -------------------------------------------- |
+| Waits for operation to finish | Continues executing other code               |
+| Can stop the main thread      | Does not normally block the main thread      |
+| Example: `readFileSync()`     | Example: `readFile()`                        |
+| Can reduce performance        | Better for handling many concurrent requests |
